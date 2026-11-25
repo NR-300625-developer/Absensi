@@ -117,6 +117,35 @@ a:focus-visible {
     background: #d4e4fb;
 }
 
+.notes {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #eeeeee;
+    color: #777777;
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.notes-heading {
+    color: #666666;
+    font-weight: 600;
+}
+
+.holiday-status {
+    display: inline-block;
+    margin: 0 2px;
+    padding: 0 5px;
+    border-radius: 4px;
+    color: #765400;
+    background: #fff0b3;
+    font-weight: 600;
+}
+
+.notes-date {
+    white-space: nowrap;
+}
+
 @media (max-width: 480px) {
     .document {
         width: calc(100% - 32px);

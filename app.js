@@ -61,6 +61,41 @@
 
     recordPageVisit();
 
+    function updateHolidayStatus() {
+        const status = document.getElementById("holiday-status");
+
+        if (!status) {
+            return;
+        }
+
+        const holidayDate = status.dataset.holidayDate;
+        const [year, month, day] = holidayDate.split("-").map(Number);
+        const holidayUtc = Date.UTC(year, month - 1, day);
+
+        const now = new Date();
+        const todayUtc = Date.UTC(
+            now.getFullYear(),
+            now.getMonth(),
+            now.getDate()
+        );
+
+        const daysSinceHoliday = Math.floor(
+            (todayUtc - holidayUtc) / 86400000
+        );
+
+        if (daysSinceHoliday === 0) {
+            status.textContent = "Libur hari ini";
+        } else if (daysSinceHoliday === 1) {
+            status.textContent = "Libur kemarin";
+        } else if (daysSinceHoliday > 1) {
+            status.textContent = `Libur ${daysSinceHoliday} hari yang lalu`;
+        } else {
+            status.textContent = "Jadwal libur";
+        }
+    }
+
+    updateHolidayStatus();
+
     document.querySelectorAll("[data-copy-target]").forEach((button) => {
         const defaultLabel = button.textContent.trim();
         let resetTimer;
