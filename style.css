@@ -133,13 +133,54 @@ a:focus-visible {
 }
 
 .holiday-status {
-    display: inline-block;
-    margin: 0 2px;
-    padding: 0 5px;
-    border-radius: 4px;
-    color: #765400;
-    background: #fff0b3;
-    font-weight: 600;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-height: 30px;
+    margin: 0 3px;
+    padding: 5px 8px;
+    border-radius: 12px;
+    color: #854d0e;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.holiday-status::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border: 1px solid #fcd34d;
+    border-radius: inherit;
+    background: #fef3c7;
+    content: "";
+    pointer-events: none;
+    animation: holiday-status-area-blink 1s ease-in-out infinite;
+}
+
+@keyframes holiday-status-area-blink {
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .holiday-status::before {
+        opacity: 1;
+        animation: none;
+    }
 }
 
 .notes-date {

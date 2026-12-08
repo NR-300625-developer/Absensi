@@ -69,8 +69,23 @@
         }
 
         const holidayDate = status.dataset.holidayDate;
-        const [year, month, day] = holidayDate.split("-").map(Number);
+        const dateParts = holidayDate.split("-").map(Number);
+        const [year, month, day] = dateParts;
         const holidayUtc = Date.UTC(year, month - 1, day);
+        const parsedHoliday = new Date(holidayUtc);
+
+        if (
+            dateParts.length !== 3 ||
+            !year ||
+            !month ||
+            !day ||
+            parsedHoliday.getUTCFullYear() !== year ||
+            parsedHoliday.getUTCMonth() !== month - 1 ||
+            parsedHoliday.getUTCDate() !== day
+        ) {
+            status.textContent = "Tanggal libur tidak valid";
+            return;
+        }
 
         const now = new Date();
         const todayUtc = Date.UTC(
@@ -79,18 +94,32 @@
             now.getDate()
         );
 
-        const daysSinceHoliday = Math.floor(
-            (todayUtc - holidayUtc) / 86400000
+        const daysUntilHoliday = Math.round(
+            (holidayUtc - todayUtc) / 86400000
         );
 
-        if (daysSinceHoliday === 0) {
+        if (daysUntilHoliday > 1) {
+            status.textContent =
+                `Akan libur ${daysUntilHoliday} hari lagi`;
+        } else if (daysUntilHoliday === 1) {
+            status.textContent = "Akan libur besok";
+        } else if (daysUntilHoliday === 0) {
             status.textContent = "Libur hari ini";
-        } else if (daysSinceHoliday === 1) {
+        } else if (daysUntilHoliday === -1) {
             status.textContent = "Libur kemarin";
-        } else if (daysSinceHoliday > 1) {
-            status.textContent = `Libur ${daysSinceHoliday} hari yang lalu`;
         } else {
-            status.textContent = "Jadwal libur";
+            status.textContent =
+                `Libur ${Math.abs(daysUntilHoliday)} hari yang lalu`;
+        }
+
+        const dateLabel = document.getElementById("holiday-date-label");
+        const monthNames = [
+            "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+            "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
+        ];
+
+        if (dateLabel) {
+            dateLabel.textContent = `(${day} ${monthNames[month - 1]} ${year})`;
         }
     }
 
