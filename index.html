@@ -10,6 +10,72 @@
     <script src="./app.js" defer></script>
 </head>
 <body>
+    <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Buka menu"
+        aria-controls="app-sidebar"
+        aria-expanded="false"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden>
+        <aside
+            class="sidebar-panel"
+            id="app-sidebar"
+            aria-label="Menu utama"
+            aria-hidden="true"
+        >
+            <div class="sidebar-header">
+                <h2>Menu</h2>
+                <button
+                    class="sidebar-close"
+                    id="sidebar-close"
+                    type="button"
+                    aria-label="Tutup menu"
+                >
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <nav aria-label="Navigasi utama">
+                <button
+                    class="sidebar-item"
+                    id="data-specification-button"
+                    type="button"
+                >
+                    <span>Data Spesifikasi</span>
+                </button>
+            </nav>
+        </aside>
+    </div>
+
+    <div
+        class="feature-modal"
+        id="feature-modal"
+        role="presentation"
+        hidden
+    >
+        <section
+            class="feature-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="feature-modal-title"
+        >
+            <div class="feature-icon" aria-hidden="true">🛠️</div>
+            <h2 id="feature-modal-title">Fitur dalam pengembangan</h2>
+            <button
+                class="feature-modal-close"
+                id="feature-modal-close"
+                type="button"
+            >Mengerti</button>
+        </section>
+    </div>
+
     <main class="document" aria-label="Catatan informasi absensi">
         <h1>Link login Absensi terbaru</h1>
 
